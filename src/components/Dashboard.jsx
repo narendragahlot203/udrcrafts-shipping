@@ -1,8 +1,11 @@
+import{useNavigate} from "react-router-dom";
 import Navbar from "./Navbar";
+
 import Footer from "./Footer";
 
 function Dashboard() {
   const partner = JSON.parse(localStorage.getItem("shippingPartner"));
+  const navigate = useNavigate();
 
   return (
     <>
@@ -99,7 +102,7 @@ function Dashboard() {
 
         <div className="dashboard-buttons">
 
-          <button className="hero-btn">
+          <button className="hero-btn" onClick={()=> navigate("/profile")}>
             View Profile
           </button>
 
