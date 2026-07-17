@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { generatePath, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -33,6 +33,32 @@ function Register() {
     accountNumber: "",
     ifsc: "",
   });
+  const [otp,setOtp] = useState("");
+  const[generatedOtp,setGeneratedOtp] = 
+  useState("");
+  const[verified,setVerified] =
+  useState(false);
+
+
+const handleVerifyOtp =() => {
+  if(otp === generatedOtp) {
+    setVerified(true);
+    alert("OTP Verified Successfully");
+
+  }else{
+    alert("Invalid OTP")
+  }
+};
+const handleSendOtp = () =>{
+  const demoOtp = "894919"
+  setGeneratedOtp (demoOtp);
+
+  alert ("Demo OTP:" + demoOtp)
+};
+
+
+
+
 
   const handleChange = (e) => {
     setForm({
@@ -121,9 +147,13 @@ function Register() {
                 required
               />
 
-              <button type="button" className="otp-btn">
+              <button type="button" className="otp-btn"  onClick ={handleSendOtp}>
                 Send OTP
               </button>
+              <input type="text" placeholder="Enter OTP"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}/>
+              <button type="button" onClick = {handleVerifyOtp}>Verify OTP</button>
             </div>
 
             <label>Email</label>
